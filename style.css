@@ -1,0 +1,610 @@
+/* En üste ekle: renk değişkenleri ve genel container */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #22c55e;
+    --bg: #f3f4f6;
+    --text-main: #0f172a;
+    --radius-lg: 18px;
+    --shadow-soft: 0 8px 24px rgba(15,23,42,0.08);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Tüm içerik için kapsayıcı */
+main {
+    max-width: 480px;      /* Telefon için ideal, PC’de ortalanacak */
+    margin: 0 auto 32px;
+    padding: 0 12px 16px;
+}
+
+/* Header’ı biraz modernleştirelim */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 20px 16px 18px;
+    text-align: center;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: var(--shadow-soft);
+    border-radius: 0 0 28px 28px;
+}
+
+/* GENEL */
+body {
+    margin: 0;
+    background: #f5f6fa;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background: #1e40af;
+    padding: 18px;
+    text-align: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Ortak kart stili – FLACC, Hemşire, Eğitim kartları için */
+.flacc-item,
+.nurse-card,
+.edu-card,
+.edu-contact {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    background: #ffffff;
+}
+
+/* Kamera kutusu */
+.camera-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 520px;
+    background: #020617;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    header {
+        max-width: 520px;
+        margin: 0 auto;
+        border-radius: 0 0 32px 32px;
+    }
+
+    main {
+        max-width: 520px;
+        margin-top: 8px;
+    }
+}
+
+/* MENÜ - 4 BUTON YATAY */
+.menu {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    background: #e2e8f0;
+}
+
+.menu button {
+    flex: 1;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Menü: yuvarlak, kart gibi */
+.menu {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 6px;
+    margin-top: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: transparent;
+}
+
+.menu button {
+    flex: 1;
+    padding: 10px 6px;
+    background: #e5e7eb;
+    color: #4b5563;
+    border: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+/* Aktif sekme */
+.menu button.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+    transform: translateY(-1px);
+}
+
+/* SAYFALAR */
+.page {
+    padding: 15px;
+}
+.hidden {
+    display: none !important;
+}
+
+/* FLACC SKALASI */
+.agri-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.agri-title {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.reset-btn {
+    background: #ef4444;
+    color: white;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* FLACC BOXLAR */
+.flacc-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.flacc-item {
+    background: #f1f5f9;
+    padding: 14px;
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.flacc-head {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.flacc-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.flacc-buttons button {
+    flex: 1;
+    padding: 10px;
+    background: #e0e7ff;
+    color: #1e3a8a;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.flacc-buttons button.selected {
+    background: #2563eb;
+    color: white;
+}
+
+.flacc-score {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* KAMERA TASARIMI */
+.camera-box {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: #111;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.error {
+    background: rgba(255,0,0,0.4);
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.start { background: #4f46e5; color: white; }
+.stop { background: #dc2626; color: white; }
+.scan { background: #059669; color: white; }
+
+/* AI Sonuç */
+.result {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.score {
+    font-size: 34px;
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+/* ==========================
+   Hemşire Sayfası Tasarımı
+========================== */
+
+.nurse-card {
+    background: #ecfdf5; /* yeşil pastel arka plan */
+    border: 2px solid #a7f3d0;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.15);
+}
+
+.nurse-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.nurse-icon {
+    width: 48px;
+    height: 48px;
+    background: #d1fae5;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;       /* ← büyük ve net ikon */
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28); /* ← ikonun kendi gölgesi */
+}
+
+
+.nurse-header h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #065f46;
+}
+
+.nurse-sub {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #047857;
+}
+
+/* Input kutuları */
+.nurse-inputs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.nurse-input-box {
+    flex: 1;
+    position: relative;
+}
+
+.nurse-input-box input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #6ee7b7;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #ffffff;
+}
+
+.nurse-input-box label {
+    position: absolute;
+    top: -8px;
+    left: 10px;
+    background: #ecfdf5;
+    padding: 0 6px;
+    font-size: 12px;
+    color: #065f46;
+    font-weight: 700;
+}
+
+/* Hesapla butonu */
+.nurse-btn {
+    width: 100%;
+    padding: 12px;
+    background: #10b981;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    cursor: pointer;
+    transition: transform .15s, background .2s;
+}
+
+.nurse-btn:hover {
+    background: #059669;
+}
+
+.nurse-btn:active {
+    transform: scale(0.96);
+}
+
+/* Sonuç kutusu */
+.nurse-result {
+    margin-top: 14px;
+    padding: 14px;
+    background: #d1fae5;
+    border: 2px solid #6ee7b7;
+    border-radius: 12px;
+    color: #065f46;
+    font-weight: 600;
+}
+
+
+/* ============ EĞİTİM ============ */
+
+.edu-hero {
+    background: #bbf7d0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.edu-hero-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: white;
+}
+
+.edu-hero-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #166534;
+}
+
+.edu-hero-sub {
+    font-size: 13px;
+    color: #15803d;
+}
+
+.edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Akordeon kartı */
+.edu-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+/* Başlık butonu */
+.edu-header {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.edu-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edu-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edu-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d4ed8;
+}
+
+.edu-arrow {
+    font-size: 18px;
+    color: #64748b;
+    transition: transform 0.2s;
+}
+
+/* İçerik */
+.edu-body {
+    padding: 0 16px 0 32px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease;
+}
+
+.edu-body ul {
+    list-style: none;
+    padding: 8px 0 12px 0;
+    margin: 0;
+}
+
+.edu-body li {
+    position: relative;
+    font-size: 14px;
+    color: #1f2937;
+    margin-bottom: 4px;
+    padding-left: 14px;
+}
+
+.edu-body li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #2563eb;
+}
+
+/* Kart açıkken */
+.edu-card.open .edu-body {
+    max-height: 300px;
+}
+
+.edu-card.open .edu-arrow {
+    transform: rotate(180deg);
+}
+
+/* İletişim kartı */
+.edu-contact {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    margin-top: 20px;
+    padding: 14px 16px 16px;
+}
+
+.edu-contact-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.edu-contact-icon {
+    font-size: 20px;
+}
+
+.edu-contact-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.edu-contact-rows {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 10px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.edu-contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.edu-tag {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.edu-tag.blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.edu-tag.red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Footer */
+.edu-footer {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 12px;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.edu-footer-logo {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #1d4ed8;
+    margin-bottom: 2px;
+}
+
+.edu-footer-sub {
+    margin-bottom: 2px;
+}
+
+.edu-footer-dev {
+    color: #9ca3af;
+}

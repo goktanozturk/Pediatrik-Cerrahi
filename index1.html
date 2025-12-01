@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pediatrik Cerrahi</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Pediatrik Cerrahi</h1>
+    </header>
+
+    <!-- NAV – 4 BUTON YATAY -->
+    <nav class="menu">
+        <button onclick="showPage('agri')">Ağrı Ölçer</button>
+        <button onclick="showPage('hemsire')">Hemşire</button>
+        <button onclick="showPage('kamera')">AI Kamera</button>
+        <button onclick="showPage('egitim')">Eğitim</button>
+    </nav>
+
+    <!-- ANA İÇERİK -->
+    <main>
+
+        <!-- ==========================
+             AĞRI ÖLÇER (FLACC Skalası)
+        =========================== -->
+        <section id="agri" class="page">
+
+            <!-- Başlık + Sıfırla -->
+            <div class="agri-title-row">
+                <div class="agri-title">FLACC Skalası</div>
+                <button id="resetFlacc" class="reset-btn">Sıfırla</button>
+            </div>
+
+            <!-- 5 Kategori -->
+            <div class="flacc-container">
+
+                <div class="flacc-item">
+                    <div class="flacc-head">Yüz</div>
+                    <div class="flacc-buttons">
+                        <button data-value="0">Normal ifade</button>
+                        <button data-value="1">Ara sıra kaş çatma</button>
+                        <button data-value="2">Sürekli kaş çatma</button>
+                    </div>
+                </div>
+
+                <div class="flacc-item">
+                    <div class="flacc-head">Bacaklar</div>
+                    <div class="flacc-buttons">
+                        <button data-value="0">Rahat</button>
+                        <button data-value="1">Huzursuz</button>
+                        <button data-value="2">Gergin / Tekmeleme</button>
+                    </div>
+                </div>
+
+                <div class="flacc-item">
+                    <div class="flacc-head">Aktivite</div>
+                    <div class="flacc-buttons">
+                        <button data-value="0">Huzurlu</button>
+                        <button data-value="1">Huzursuz hareket</button>
+                        <button data-value="2">Kıvrılma / Sert duruş</button>
+                    </div>
+                </div>
+
+                <div class="flacc-item">
+                    <div class="flacc-head">Ağlama</div>
+                    <div class="flacc-buttons">
+                        <button data-value="0">Ağlama yok</button>
+                        <button data-value="1">Mızmızlanma</button>
+                        <button data-value="2">Sürekli ağlama</button>
+                    </div>
+                </div>
+
+                <div class="flacc-item">
+                    <div class="flacc-head">Teselli Edilme</div>
+                    <div class="flacc-buttons">
+                        <button data-value="0">Kolay teselli</button>
+                        <button data-value="1">Zor teselli</button>
+                        <button data-value="2">Teselli edilemez</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Toplam Skor -->
+            <div class="flacc-score">
+                Toplam Skor: <span id="flaccTotal">0</span>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================
+             HEMŞİRE
+        =========================== -->
+       <section id="hemsire" class="page hidden">
+    <div class="nurse-card">
+
+        <div class="nurse-header">
+              <div class="nurse-icon">🧮</div>
+              <h3>Dozaj Hesaplayıcı</h3>
+        </div>
+
+
+        <p class="nurse-sub">Kilo bazlı pediatrik doz hesaplama</p>
+
+        <div class="nurse-inputs">
+
+            <div class="nurse-input-box">
+                <input type="number" id="kgInput" required>
+                <label>Kilo (kg)</label>
+            </div>
+
+            <div class="nurse-input-box">
+                <input type="number" id="ageInput" required>
+                <label>Yaş (ay)</label>
+            </div>
+
+        </div>
+
+        <button class="nurse-btn" onclick="calculateDose()">Hesapla</button>
+
+        <div id="nurseResult" class="nurse-result hidden"></div>
+    </div>
+</section>
+
+
+
+        <!-- ==========================
+             AI KAMERA
+        =========================== -->
+        <section id="kamera" class="page hidden">
+
+            <h2 class="section-title">AI Kamera</h2>
+
+            <div class="camera-box">
+                <video id="video" autoplay playsinline></video>
+
+                <div id="no-camera" class="overlay">
+                    <p>Kamera başlatılmadı.</p>
+                </div>
+
+                <div id="camera-error" class="overlay error hidden">
+                    <p>Kamera erişimi reddedildi.</p>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="startBtn" class="btn start">Kamerayı Başlat</button>
+                <button id="stopBtn" class="btn stop hidden">Durdur</button>
+                <button id="scanBtn" class="btn scan hidden">Tara</button>
+            </div>
+
+            <div id="resultBox" class="result hidden">
+                <h3>AI Analiz Sonucu</h3>
+                <p id="resultScore" class="score">0 / 7</p>
+                <p class="desc">Bu değer yüz ifadelerinden tahmini ağrı seviyesidir.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================
+             EĞİTİM
+        =========================== -->
+        <section id="egitim" class="page hidden">
+            <h2 class="section-title">Eğitim</h2>
+
+             <!-- Üst Yeşil Bilgi Kartı -->
+    <div class="edu-hero">
+        <div class="edu-hero-icon">🏠</div>
+        <div>
+            <div class="edu-hero-title">Taburculuk Rehberi</div>
+            <div class="edu-hero-sub">Evde bakım süreci</div>
+        </div>
+    </div>
+
+    <!-- Akordeon Kartlar -->
+    <div class="edu-list">
+
+        <!-- Yara Bakımı -->
+        <div class="edu-card">
+            <button class="edu-header">
+                <div class="edu-header-left">
+                    <span class="edu-icon">🩹</span>
+                    <span class="edu-title">Yara Bakımı</span>
+                </div>
+                <span class="edu-arrow">⌄</span>
+            </button>
+            <div class="edu-body">
+                <ul>
+                    <li>Yara bölgesini temiz ve kuru tutun.</li>
+                    <li>Pansumanı önerilen sıklıkta değiştirin.</li>
+                    <li>Kızarıklık veya akıntı enfeksiyon belirtisidir.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Evde Ağrı Yönetimi -->
+        <div class="edu-card">
+            <button class="edu-header">
+                <div class="edu-header-left">
+                    <span class="edu-icon">🤱</span>
+                    <span class="edu-title">Evde Ağrı Yönetimi</span>
+                </div>
+                <span class="edu-arrow">⌄</span>
+            </button>
+            <div class="edu-body">
+                <ul>
+                    <li>Karnının tok, altının temiz olduğundan emin olun.</li>
+                    <li>İlaçları saatinde verin.</li>
+                    <li>Kucağa almak ağrıyı hafifletir.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Beslenme -->
+        <div class="edu-card">
+            <button class="edu-header">
+                <div class="edu-header-left">
+                    <span class="edu-icon">🍽️</span>
+                    <span class="edu-title">Beslenme</span>
+                </div>
+                <span class="edu-arrow">⌄</span>
+            </button>
+            <div class="edu-body">
+                <ul>
+                    <li>İlk beslenmede az su veya anne sütü verin.</li>
+                    <li>Kusma olursa 1 saat ara verin.</li>
+                    <li>Lifli gıdalar tercih edin.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Acil Durumlar -->
+        <div class="edu-card">
+            <button class="edu-header">
+                <div class="edu-header-left">
+                    <span class="edu-icon">🚑</span>
+                    <span class="edu-title">Acil Durumlar</span>
+                </div>
+                <span class="edu-arrow">⌄</span>
+            </button>
+            <div class="edu-body">
+                <ul>
+                    <li>Ateş 38°C üzerindeyse.</li>
+                    <li>Durmayan kusma varsa.</li>
+                    <li>Yara yerinden kanama geliyorsa.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- İletişim Kartı -->
+    <div class="edu-contact">
+        <div class="edu-contact-header">
+            <span class="edu-contact-icon">📞</span>
+            <span class="edu-contact-title">İletişim</span>
+        </div>
+
+        <div class="edu-contact-rows">
+            <div class="edu-contact-row">
+                <span>Çocuk Cerrahisi</span>
+                <span class="edu-tag blue">4323</span>
+            </div>
+            <div class="edu-contact-row">
+                <span>Acil</span>
+                <span class="edu-tag red">112</span>
+            </div>
+        </div>
+
+        <div class="edu-footer">
+            <div class="edu-footer-logo">SEAH</div>
+            <div class="edu-footer-sub">Sakarya Üniversitesi'nde üretilmiştir</div>
+            <div class="edu-footer-dev">Geliştiren: Enes Yalçın</div>
+        </div>
+    </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
